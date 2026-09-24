@@ -1,4 +1,4 @@
-# third-party clone (upstream repo, no licence - see README)
+# the original clone folder stays local - the tracker lives in iris_tracker/
 MediaPipe-Iris/
 
 # recordings: personal biometric data, never commit
@@ -9,7 +9,6 @@ eye_contact_portable/calibration*.json
 
 # large model files - downloaded, see README
 *.task
-*.tflite
 
 .venv/
 __pycache__/

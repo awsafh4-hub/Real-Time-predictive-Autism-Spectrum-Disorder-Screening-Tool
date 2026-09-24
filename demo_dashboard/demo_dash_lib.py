@@ -11,7 +11,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 SESSIONS = HERE / "sessions"
-DEFAULT_DEMO_DIR = Path(os.environ.get("DEMO_DIR", HERE.parent / "MediaPipe-Iris"))
+DEFAULT_DEMO_DIR = Path(os.environ.get("DEMO_DIR", HERE.parent / "iris_tracker"))
 DEFAULT_EC_DIR = Path(os.environ.get("EC_DIR", HERE.parent / "eye_contact_portable"))
 REQUIRED = ["frame", "timestamp_s", "face", "x", "y", "ratio_x", "ratio_y"]
 
