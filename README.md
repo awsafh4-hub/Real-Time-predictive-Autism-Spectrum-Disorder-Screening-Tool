@@ -50,8 +50,4 @@ See [demo_dashboard/README.md](demo_dashboard/README.md) for what each chart mea
 Recorded sessions (`demo_dashboard/sessions/*.csv`) and calibration files hold per-person eye data and
 are git-ignored on purpose. Keep them out of the repo.
 
-## Credits
 
-`iris_tracker/` is built on the MediaPipe iris demo by
-[noorkhokhar99](https://github.com/noorkhokhar99/MediaPipe-Iris), extended here with per-eye
-tracking and gaze calibration. The face-mesh and iris-landmark models are Google's MediaPipe models.

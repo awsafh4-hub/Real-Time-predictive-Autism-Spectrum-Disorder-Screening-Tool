@@ -1,8 +1,7 @@
 # iris_tracker
 
-The iris-tracking engine the dashboard runs: `demo.py` plus the face-mesh and iris-landmark models.
-Based on [noorkhokhar99/MediaPipe-Iris](https://github.com/noorkhokhar99/MediaPipe-Iris), extended
-here with per-eye tracking and gaze calibration.
+The iris-tracking engine the dashboard runs: `demo.py` plus the face-mesh and iris-landmark models,
+with per-eye tracking and gaze calibration.
 
 Needs its own virtual environment (legacy MediaPipe API):
 
@@ -61,11 +60,3 @@ python demo.py --gaze-test
 The displayed 15-degree result is an estimate based on the calibration targets;
 it is not a measured camera angle unless the left/right/up/down targets are
 placed at known 15-degree viewing angles.
-
-
-
-## Example Results
-![Example Results](https://github.com/noorkhokhar99/MediaPipe-Iris/blob/main/WhatsApp%20Image%202022-11-25%20at%2012.10.22%20PM.jpeg)
-
-
-
