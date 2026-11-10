@@ -19,22 +19,32 @@ iris_tracker/           the iris-tracking engine the dashboard runs (demo.py + m
 
 ## Setup
 
-1. **Iris tracker environment** - `iris_tracker/` needs its own virtual environment
+Needs Windows, a webcam, and Python 3.12 (the iris tracker uses MediaPipe's legacy API,
+which newer releases dropped).
+
+1. **Get the code**:
+
+   ```
+   git clone https://github.com/awsafh4-hub/Real-Time-predictive-Autism-Spectrum-Disorder-Screening-Tool.git
+   cd Real-Time-predictive-Autism-Spectrum-Disorder-Screening-Tool
+   ```
+
+2. **Iris tracker environment** - `iris_tracker/` needs its own virtual environment
    (it uses the legacy MediaPipe API, which cannot share the dashboard's):
 
    ```
    cd iris_tracker
-   python -m venv .venv
+   py -3.12 -m venv .venv
    .venv\Scripts\pip install -r requirements.txt
    cd ..
    ```
 
    The dashboard finds it automatically. Set `DEMO_DIR` / `EC_DIR` to move the folders.
 
-2. **Face landmarker model** - nothing to do: `eye_contact.py` downloads
+3. **Face landmarker model** - nothing to do: `eye_contact.py` downloads
    `face_landmarker.task` (3.6 MB, Google) into `eye_contact_portable/` on first run.
 
-3. **Dashboard**:
+4. **Dashboard**:
 
    ```
    pip install -r demo_dashboard/requirements.txt
