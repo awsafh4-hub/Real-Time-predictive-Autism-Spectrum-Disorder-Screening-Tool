@@ -1,63 +1,91 @@
-# Real-Time Predictive Autism Spectrum Disorder Screening Tool
+# Eye-Contact Detection from Point-of-View Video
 
-A Streamlit dashboard that measures **eye-contact behaviour** from a webcam or a video file using
-MediaPipe iris tracking, and reports frequency, duration rate, bout length and a green/red timeline.
+Final year project: detects eye contact in webcam or smart-glasses (point-of-view) video, works out
+behavioural metrics (% eye contact, bouts per minute, bout length, gaze spread), checks them against
+hand labels with Cohen's κ, explains the learned models with Grad-CAM, and puts it all in a Streamlit
+dashboard. Built as a decision-support tool for autism screening research; it is not a clinical tool.
 
-> **Research prototype.** It measures eye-contact behaviour only. It does not diagnose autism and has
-> not been clinically validated - do not use it to make any medical decision.
+## Results
 
-It runs **locally only**: it needs a webcam and it opens native OpenCV windows, so it cannot be hosted
-on Streamlit Cloud or any other server.
+11 adult volunteers wore smart glasses (1600×1200, ~25 fps) while answering questions; 2,497 frames were hand-labelled.
+For each person, a rule picks the method from a short calibration clip only (never the labels):
+if the NITEC model calls ≥70% of the "look at my eyes" step eye contact, use NITEC, otherwise use calibrated MediaPipe.
 
-## Layout
+| Over all labelled frames | Accuracy | Sensitivity | Specificity | κ |
+|---|---|---|---|---|
+| Method picked by the rule | 85.7% | 86.1% | 85.2% | 0.71 |
+
+The rule was designed on 4 people and tested on 7 new ones; it picked the better method for 10 of 11.
+Full tables, per person and per method: [`results/final/final_results.md`](results/final/final_results.md).
+
+## Methods
+
+| `4_inference.py --mode` | What it is |
+|---|---|
+| `geometric` (+ `--calibrate`) | Iris position from MediaPipe face landmarks; with a 5-dot + head-movement calibration of the filmed person |
+| `nitec` | NITEC ResNet-18 eye-contact classifier (Hempel et al., WACV 2024); `--nitec-finetune` for the version fine-tuned on own webcam captures |
+| `columbia` | Own ResNet-18 classifier trained on the Columbia Gaze dataset, both eye crops averaged |
+| `trained` | EfficientNet-B0 gaze regressor trained on ~10k synthetic UnityEyes images (kept as a baseline: it does not transfer to real faces) |
+
+## Install
+
+Python 3.13 on Windows with an NVIDIA GPU was used.
 
 ```
-demo_dashboard/         the dashboard (Streamlit) + the tracking/extraction scripts
-eye_contact_portable/   standalone eye-contact detector + its calibration routine
-iris_tracker/           the iris-tracking engine the dashboard runs (demo.py + models)
+pip install -r requirements.txt
 ```
 
-## Setup
+`requirements.txt` installs the CUDA 12.6 builds of PyTorch. **No NVIDIA GPU (or on Mac/Linux CPU):** delete the
+`--extra-index-url` line and the `+cu126` suffixes first. Install only `opencv-contrib-python`, not `opencv-python` as well.
 
-Needs Windows, a webcam, and Python 3.12 (the iris tracker uses MediaPipe's legacy API,
-which newer releases dropped).
+## Run
 
-1. **Get the code**:
+```
+streamlit run 7_dashboard.py          # the dashboard (or double-click start_dashboard.bat); opens http://localhost:8501
+```
 
-   ```
-   git clone https://github.com/awsafh4-hub/Real-Time-predictive-Autism-Spectrum-Disorder-Screening-Tool.git
-   cd Real-Time-predictive-Autism-Spectrum-Disorder-Screening-Tool
-   ```
+Command line:
 
-2. **Iris tracker environment** - `iris_tracker/` needs its own virtual environment
-   (it uses the legacy MediaPipe API, which cannot share the dashboard's):
+```
+python 4_inference.py --source 0 --mode nitec --nitec-finetune --calibrate   # live webcam, best live model
+python 4_inference.py --source 0 --calibrate                                  # live webcam, calibrated geometric
+python 4_inference.py --source my_video.mp4 --mode nitec --no-window          # a recorded video -> results/session_<time>.csv
+python label_frames.py my_video.mp4 --n 300                                   # hand-label frames (C/A/S/B/Q keys)
+python 5_metrics.py results/session_<time>.csv --labels results/labels_my_video.csv   # metrics, accuracy, Cohen's κ
+python 6_gradcam.py my_video.mp4 --n 6                                        # Grad-CAM for every learned model
+python final_results.py                                                       # rebuild the final tables
+python tests.py                                                               # automatic checks; exit code = failures
+```
 
-   ```
-   cd iris_tracker
-   py -3.12 -m venv .venv
-   .venv\Scripts\pip install -r requirements.txt
-   cd ..
-   ```
+## Pipeline
 
-   The dashboard finds it automatically. Set `DEMO_DIR` / `EC_DIR` to move the folders.
+| # | Script | Purpose |
+|---|---|---|
+| 1 | `1_generate_images.py` | Render synthetic eye images with UnityEyes (not included) |
+| 2 | `2_dataset.py` | PyTorch dataset: UnityEyes look vectors → (pitch, yaw) |
+| 3 | `3_train.py` | Train the EfficientNet-B0 gaze regressor |
+| 4 | `4_inference.py` | Per-frame eye contact on webcam or video, 5 modes |
+| 5 | `5_metrics.py` | Frequency, % contact, bout length; accuracy and κ against hand labels |
+| 6 | `6_gradcam.py` | Grad-CAM for each learned model on the same frames |
+| 7 | `7_dashboard.py` | Streamlit dashboard: analyse a participant, a video or a live webcam session |
 
-3. **Face landmarker model** - nothing to do: `eye_contact.py` downloads
-   `face_landmarker.task` (3.6 MB, Google) into `eye_contact_portable/` on first run.
+Other scripts: `run_participant.py` (one glasses participant end to end), `compare_backbones.py` and
+`score_backbones_glasses.py` (VGG16, ResNet-18/50, MobileNetV2, EfficientNet-B0 compared), `columbia_*.py`
+(the Columbia classifier), `finetune_nitec.py`, `geopref_*.py` (a geometric-preference split-screen test, demo only).
+Scripts load each other by file name, so keep the file names as they are.
 
-4. **Dashboard**:
+## What is not in this repository
 
-   ```
-   pip install -r demo_dashboard/requirements.txt
-   cd demo_dashboard
-   python -m streamlit run demo_dashboard.py
-   ```
+- **Participant videos and any picture of a face**: kept private. The per-frame results and hand labels in `results/`
+  are anonymised numbers (frame, angles, yes/no), so the tables, tests and dashboard reports still work.
+- **Training datasets** (Columbia Gaze, MPIIGaze, UnityEyes): their licences do not allow re-sharing. Get them from their authors to retrain.
 
-Calibrate once per person and camera from the sidebar, then press **Start live demo**.
-See [demo_dashboard/README.md](demo_dashboard/README.md) for what each chart means.
+## Credits
 
-## Privacy
+- NITEC weights `models/nitec_rs18_e20.pth`: Thorsten Hempel et al., [github.com/thohemp/nitec](https://github.com/thohemp/nitec) (MIT).
+- `models/face_landmarker.task`: Google MediaPipe (Apache 2.0).
+- Columbia Gaze dataset: Smith et al. (2013). UnityEyes: Wood et al. (2016).
 
-Recorded sessions (`demo_dashboard/sessions/*.csv`) and calibration files hold per-person eye data and
-are git-ignored on purpose. Keep them out of the repo.
+## Licence
 
-
+MIT for this project's own code: see [LICENSE](LICENSE). Third-party models and datasets keep their own licences.

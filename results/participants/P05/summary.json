@@ -1,0 +1,87 @@
+{
+ "participant": "P05",
+ "nitec_contact_on_eyes_step": 1.0,
+ "rule_min": 0.7,
+ "chosen": "nitec",
+ "session_csv": "session_P05_glasses.csv",
+ "steps": {
+  "eyes": [
+   [
+    0.5,
+    8.5
+   ],
+   [
+    32.0,
+    34.8
+   ],
+   [
+    54.0,
+    58.0
+   ]
+  ],
+  "left": [
+   [
+    9.5,
+    13.5
+   ]
+  ],
+  "right": [
+   [
+    14.5,
+    18.5
+   ]
+  ],
+  "down": [
+   [
+    29.0,
+    31.3
+   ]
+  ],
+  "head": [
+   [
+    35.5,
+    42.0
+   ]
+  ],
+  "palm_r": [
+   [
+    45.0,
+    47.5
+   ]
+  ],
+  "palm_l": [
+   [
+    50.5,
+    52.8
+   ]
+  ]
+ },
+ "calibration_check": {
+  "eyes": 1.0,
+  "left": 0.02,
+  "right": 0.8,
+  "down": 1.0,
+  "head": 0.933,
+  "palm_r": 0.0,
+  "palm_l": 0.052
+ },
+ "calibration_warnings": [
+  "head up/down: head barely moved during the HEAD step - head compensation off",
+  "vertical: UP and DOWN moved the iris the same way - recalibrate",
+  "vertical: only one direction measured - vertical ignored"
+ ],
+ "contact_share": {
+  "calibrated": 0.672,
+  "nitec": 0.642,
+  "nitec_ft": 0.585,
+  "columbia": 0.507,
+  "geometric_uncal": 0.996
+ },
+ "kappa": {
+  "calibrated": 0.84,
+  "nitec": 0.88,
+  "nitec_ft": 0.85,
+  "columbia": 0.34,
+  "geometric_uncal": 0.0
+ }
+}

@@ -1,0 +1,3 @@
+[server]
+# Glasses recordings (1200p, ~5 min) are well over Streamlit's 200 MB default.
+maxUploadSize = 4000

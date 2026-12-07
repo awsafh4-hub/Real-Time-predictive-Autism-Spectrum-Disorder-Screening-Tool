@@ -1,0 +1,14 @@
+{
+ "arch": "resnet18_imagenet",
+ "rule": "loose",
+ "best_epoch": 9,
+ "val_auc": 0.9166,
+ "cutoff": 0.0384,
+ "manifest": "manifest_eye2.csv",
+ "flip": false,
+ "blur": false,
+ "note": "run stopped by low-memory reap at epoch 9/12; this is the best checkpoint saved. Scores 0.8912 on left-eye-only val, so it also beats the old single-eye model (0.871) on one eye.",
+ "input": "gaze_common.tight_crop_eye, BOTH eyes (right = crop of mirrored frame), 224x224, ImageNet norm",
+ "cutoff_both_eyes": 0.187,
+ "cutoff_note": "cutoff (0.0384) is per eye; 4_inference/6_gradcam average both eyes, which uses cutoff_both_eyes"
+}

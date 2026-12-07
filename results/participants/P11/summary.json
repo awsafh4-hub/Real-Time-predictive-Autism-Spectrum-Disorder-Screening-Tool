@@ -1,0 +1,81 @@
+{
+ "participant": "P11",
+ "nitec_contact_on_eyes_step": 0.713,
+ "rule_min": 0.7,
+ "chosen": "nitec",
+ "session_csv": "session_P11_glasses.csv",
+ "steps": {
+  "eyes": [
+   [
+    0.3,
+    1.5
+   ],
+   [
+    27.4,
+    28.7
+   ],
+   [
+    37.2,
+    43.0
+   ]
+  ],
+  "left": [
+   [
+    2.4,
+    5.8
+   ]
+  ],
+  "right": [
+   [
+    6.6,
+    10.8
+   ]
+  ],
+  "head": [
+   [
+    23.3,
+    27.0
+   ]
+  ],
+  "palm_r": [
+   [
+    29.3,
+    32.0
+   ]
+  ],
+  "palm_l": [
+   [
+    33.0,
+    36.2
+   ]
+  ]
+ },
+ "calibration_check": {
+  "eyes": 0.962,
+  "left": 0.024,
+  "right": 0.179,
+  "head": 0.161,
+  "palm_r": 0.0,
+  "palm_l": 0.0
+ },
+ "calibration_warnings": [
+  "head left/right: no clear link between head angle and iris offset (r2=0.16) - head compensation off",
+  "head up/down: head barely moved during the HEAD step - head compensation off",
+  "vertical: UP and DOWN moved the iris the same way - recalibrate",
+  "vertical: eye movement too small vs noise - vertical ignored (sit closer, better light, or make the dots further apart)"
+ ],
+ "contact_share": {
+  "calibrated": 0.782,
+  "nitec": 0.528,
+  "nitec_ft": 0.022,
+  "columbia": 0.948,
+  "geometric_uncal": 0.974
+ },
+ "kappa": {
+  "calibrated": 0.79,
+  "nitec": 0.41,
+  "nitec_ft": -0.04,
+  "columbia": 0.27,
+  "geometric_uncal": 0.22
+ }
+}

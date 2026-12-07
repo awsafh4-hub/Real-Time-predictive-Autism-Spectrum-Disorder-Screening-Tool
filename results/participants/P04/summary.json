@@ -1,0 +1,87 @@
+{
+ "participant": "P04",
+ "nitec_contact_on_eyes_step": 0.936,
+ "rule_min": 0.7,
+ "chosen": "nitec",
+ "session_csv": "session_P04_glasses.csv",
+ "steps": {
+  "eyes": [
+   [
+    0.5,
+    5.5
+   ],
+   [
+    9.0,
+    10.5
+   ],
+   [
+    37.0,
+    40.5
+   ]
+  ],
+  "left": [
+   [
+    6.0,
+    8.5
+   ]
+  ],
+  "right": [
+   [
+    11.0,
+    13.5
+   ]
+  ],
+  "up": [
+   [
+    15.5,
+    18.5
+   ]
+  ],
+  "down": [
+   [
+    19.5,
+    24.5
+   ]
+  ],
+  "palm_r": [
+   [
+    29.5,
+    31.5
+   ]
+  ],
+  "palm_l": [
+   [
+    33.5,
+    35.5
+   ]
+  ]
+ },
+ "calibration_check": {
+  "eyes": 0.932,
+  "left": 0.048,
+  "right": 0.19,
+  "up": 0.92,
+  "down": 0.992,
+  "palm_r": 0.0,
+  "palm_l": 0.0
+ },
+ "calibration_warnings": [
+  "head left/right: head barely moved during the HEAD step - head compensation off",
+  "head up/down: head barely moved during the HEAD step - head compensation off",
+  "vertical: eye movement too small vs noise - vertical ignored (sit closer, better light, or make the dots further apart)"
+ ],
+ "contact_share": {
+  "calibrated": 0.516,
+  "nitec": 0.755,
+  "nitec_ft": 0.004,
+  "columbia": 0.92,
+  "geometric_uncal": 0.989
+ },
+ "kappa": {
+  "calibrated": 0.58,
+  "nitec": 0.68,
+  "nitec_ft": 0.0,
+  "columbia": 0.11,
+  "geometric_uncal": 0.0
+ }
+}

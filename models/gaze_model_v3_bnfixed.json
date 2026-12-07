@@ -1,0 +1,16 @@
+{
+  "saved_at": "2026-07-27T10:36:31",
+  "checkpoint": "gaze_model_v3_bnfixed.pth",
+  "script": "fix_v3_batchnorm.py",
+  "arch": "EfficientNet-B0, 2-neuron regression head (image-only)",
+  "data_source": "MPIIGaze Normalized (eval subset), fine-tuned from gaze_model.pth",
+  "parent_checkpoint": "gaze_model_v3_mpiigaze.pth",
+  "val_error_deg": 8.16,
+  "val_participants": [
+    "p13",
+    "p14"
+  ],
+  "crop_mode": "tight",
+  "bn_recalibrated_on": "TRAIN participants, unaugmented",
+  "notes": "Completes the interrupted 3b_finetune run. v3 shipped with BN running stats from augmented batches: 83.11 deg in eval() vs 8.60 deg with live batch stats. After refit: 8.16 deg. CAUTION: a good MPIIGaze val error does NOT establish real-webcam performance -- labels are in MPIIGaze normalized-camera space, which the inference pipeline does not reconstruct. Must be validated with compare_modes.py --crop tight."
+}

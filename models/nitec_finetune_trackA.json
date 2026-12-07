@@ -1,0 +1,22 @@
+{
+  "saved_at": "2026-07-29T16:59:15",
+  "checkpoint": "nitec_finetune_trackA.pth",
+  "base_checkpoint": "nitec_rs18_e20.pth",
+  "architecture": "resnet18 (torchvision BasicBlock, 2-class)",
+  "fine_tuned_on": [
+    "capture_20260727_125539",
+    "capture_20260729_083420",
+    "capture_20260729_162408"
+  ],
+  "n_frames": 9559,
+  "unfreeze": "layer4",
+  "epochs": 6,
+  "lr": 0.0001,
+  "loso_cv_auc_mean": 0.9404533787953042,
+  "loso_cv_auc_per_session": {
+    "capture_20260727_125539": 0.9808427335809805,
+    "capture_20260729_083420": 0.8432586789327203,
+    "capture_20260729_162408": 0.9972587238722118
+  },
+  "caveat": "single-subject data; per-session hold-out only, not person-independent -- see RECOVERY_PLAN.md"
+}

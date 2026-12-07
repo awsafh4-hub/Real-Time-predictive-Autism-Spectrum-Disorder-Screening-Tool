@@ -1,0 +1,12 @@
+participant,session,group,labels,labels_contact,nitec_on_eyes_step,picked,kappa_picked,kappa_lo,kappa_hi,kappa_picked_face_frames_only,best_of_two,rule_right,kappa_calibrated,kappa_nitec,kappa_nitec_ft,kappa_columbia,kappa_geometric_uncal,accuracy_picked,sensitivity_picked,specificity_picked,f1_picked,kappa_columbia_glasses_loso
+P01,1 (31 Oct),designed on,99,0.4848,0.0,calibrated,0.7376,0.5772,0.8585,0.7376,calibrated,True,0.7376,-0.0806,-0.1808,0.1842,0.0,0.8687,0.8958,0.8431,0.8687,0.4929
+P02,1 (31 Oct),designed on,100,0.5,0.0,calibrated,0.64,0.4892,0.78,0.64,calibrated,True,0.64,-0.04,-0.08,0.26,0.0,0.82,0.9,0.74,0.8333,0.52
+P03,1 (31 Oct),designed on,100,0.67,0.912,nitec,0.608,0.4256,0.768,0.608,nitec,True,0.5204,0.608,-0.1045,0.2954,0.0,0.84,0.9552,0.6061,0.8889,0.9122
+P04,1 (31 Oct),designed on,100,0.66,0.936,nitec,0.6789,0.5128,0.8264,0.6613,nitec,True,0.584,0.6789,0.0,0.1091,0.0,0.86,0.9242,0.7353,0.8971,0.5825
+P05,2 (10 Nov),new people,298,0.6342,1.0,nitec,0.8768,0.8141,0.9287,0.8768,nitec,True,0.8436,0.8768,0.8519,0.3438,0.0,0.943,0.9577,0.9174,0.9551,0.8304
+P06,2 (10 Nov),new people,300,0.5733,0.482,calibrated,0.7418,0.6662,0.8196,0.7359,calibrated,True,0.7418,0.2187,0.0099,0.0172,0.0534,0.87,0.8023,0.9609,0.8762,0.3874
+P07,2 (10 Nov),new people,300,0.33,0.0,calibrated,0.8322,0.762,0.8935,0.8322,calibrated,True,0.8322,0.0467,0.0068,0.001,0.0,0.9233,0.9495,0.9104,0.891,0.8143
+P08,2 (10 Nov),new people,300,0.5733,0.11,calibrated,0.4995,0.404,0.6,0.4831,calibrated,True,0.4995,0.3945,0.1843,0.3498,0.0798,0.75,0.7209,0.7891,0.7678,0.8348
+P09,3 (12 Nov),new people,300,0.8033,0.983,nitec,0.7326,0.6268,0.822,0.7326,nitec,True,0.7008,0.7326,0.5556,-0.148,0.0,0.9133,0.9378,0.8136,0.9456,0.6835
+P10,3 (12 Nov),new people,300,0.5033,0.588,calibrated,0.8065,0.7373,0.8718,0.8035,calibrated,True,0.8065,0.4082,0.3311,0.2175,0.027,0.9033,0.9669,0.8389,0.9097,0.7532
+P11,3 (12 Nov),new people,300,0.73,0.713,nitec,0.4067,0.3093,0.4978,0.3596,calibrated,False,0.7854,0.4067,-0.0405,0.2721,0.2182,0.7133,0.6712,0.8272,0.7737,0.8099

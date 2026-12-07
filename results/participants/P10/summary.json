@@ -1,0 +1,76 @@
+{
+ "participant": "P10",
+ "nitec_contact_on_eyes_step": 0.588,
+ "rule_min": 0.7,
+ "chosen": "calibrated",
+ "session_csv": "session_P10_glasses.csv",
+ "steps": {
+  "eyes": [
+   [
+    0.5,
+    5.8
+   ],
+   [
+    42.5,
+    46.3
+   ]
+  ],
+  "left": [
+   [
+    6.3,
+    9.5
+   ]
+  ],
+  "right": [
+   [
+    10.5,
+    14.3
+   ]
+  ],
+  "head": [
+   [
+    26.8,
+    31.3
+   ]
+  ],
+  "palm_r": [
+   [
+    33.5,
+    37.2
+   ]
+  ],
+  "palm_l": [
+   [
+    38.3,
+    41.3
+   ]
+  ]
+ },
+ "calibration_check": {
+  "eyes": 0.924,
+  "left": 0.051,
+  "right": 0.0,
+  "head": 0.532,
+  "palm_r": 0.011,
+  "palm_l": 0.0
+ },
+ "calibration_warnings": [
+  "head up/down: head barely moved during the HEAD step - head compensation off",
+  "vertical: UP and DOWN moved the iris the same way - recalibrate",
+  "vertical: eye movement too small vs noise - vertical ignored (sit closer, better light, or make the dots further apart)"
+ ],
+ "contact_share": {
+  "calibrated": 0.553,
+  "nitec": 0.27,
+  "nitec_ft": 0.759,
+  "columbia": 0.702,
+  "geometric_uncal": 0.984
+ },
+ "kappa": {
+  "calibrated": 0.81,
+  "nitec": 0.41,
+  "nitec_ft": 0.33,
+  "columbia": 0.22,
+  "geometric_uncal": 0.03
+ }
+}
