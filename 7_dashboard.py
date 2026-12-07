@@ -53,6 +53,10 @@ PIPE_DIR = Path(__file__).parent
 RESULTS  = PIPE_DIR / "results"
 VIDEO_DIRS = [PIPE_DIR, PIPE_DIR / "videos"]
 KAPPA_TARGET = 0.8   # NFR2 in Documentation II
+# Online (Streamlit Community Cloud mounts the repo under /mount/src; FYP_ONLINE=1 tests it locally): no webcam and no
+# windows on the server, so only saved sessions and short uploaded clips, analysed on the CPU.
+ONLINE = Path("/mount/src").exists() or os.environ.get("FYP_ONLINE") == "1"
+ONLINE_MAX_MB, ONLINE_MAX_S = 50, 60
 
 MODES = {
     "NITEC fine-tuned (recommended)": ["--mode", "nitec", "--nitec-finetune"],
@@ -620,12 +624,21 @@ st.caption("Decision Support System — Eye-Contact Measurement from PoV Video. 
 sessions = [p for p in sorted(RESULTS.glob("session_*.csv"),
                               key=lambda p: p.stat().st_mtime, reverse=True)
             if load_session(p) is not None]
+if ONLINE:   # each visitor sees the study's participants and their own uploads, never another visitor's
+    mine = st.session_state.setdefault("mine", set())
+    sessions = [p for p in sessions if re.fullmatch(r"session_P\d{2,3}_glasses", p.stem) or str(p) in mine]
+    st.info("**Online demo.** Browse the study's saved sessions (P01–P11), or upload a short clip "
+            f"(up to {ONLINE_MAX_S} s, {ONLINE_MAX_MB} MB) for a quick analysis on the server's CPU. "
+            "Only upload video of yourself or of people who agreed. Uploads are not kept: they disappear "
+            "when the server restarts. The live webcam, glasses-participant and geometric-preference modes "
+            "need the desktop version (see the GitHub README).")
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
 with st.sidebar:
     st.header("Input")
-    source = st.radio("Source", ["Open a saved session", "Analyse a participant (glasses)",
-                                 "Quick analysis (no calibration)", "Live webcam", GEOPREF])
+    source = st.radio("Source", ["Open a saved session", "Quick analysis (no calibration)"] if ONLINE else
+                      ["Open a saved session", "Analyse a participant (glasses)",
+                       "Quick analysis (no calibration)", "Live webcam", GEOPREF])
 
     if source == "Live webcam":
         mode = st.selectbox("Model", list(LIVE_MODES))
@@ -777,17 +790,36 @@ with st.sidebar:
 
     elif source == "Quick analysis (no calibration)":
         uploaded = st.file_uploader("Upload a video", type=["mp4", "avi", "mov", "mkv"])
-        st.caption("Saved into the `videos` folder under its own name, so the report can hand-label "
-                   "the same file. Delete it there when the project is done.")
+        if not ONLINE:
+            st.caption("Saved into the `videos` folder under its own name, so the report can hand-label "
+                       "the same file. Delete it there when the project is done.")
         if uploaded and st.session_state.get("uploaded_id") != uploaded.file_id:
-            dest = PIPE_DIR / "videos" / Path(uploaded.name).name
-            dest.parent.mkdir(exist_ok=True)
-            dest.write_bytes(uploaded.getbuffer())
             st.session_state["uploaded_id"] = uploaded.file_id
-            st.session_state["video"] = dest
+            # Online: a neutral, unique name, so visitors' files never meet and no one's file name is shown.
+            name = (f"upload_{datetime.now():%Y%m%d_%H%M%S_%f}{Path(uploaded.name).suffix.lower()}" if ONLINE
+                    else Path(uploaded.name).name)
+            dest = PIPE_DIR / "videos" / name
+            dest.parent.mkdir(exist_ok=True)
+            if ONLINE and uploaded.size > ONLINE_MAX_MB * 1e6:
+                st.error(f"That file is {uploaded.size / 1e6:.0f} MB; the online demo takes up to {ONLINE_MAX_MB} MB.")
+            else:
+                dest.write_bytes(uploaded.getbuffer())
+                if ONLINE:
+                    import cv2
+                    cap = cv2.VideoCapture(str(dest))
+                    secs = cap.get(cv2.CAP_PROP_FRAME_COUNT) / (cap.get(cv2.CAP_PROP_FPS) or 30)
+                    cap.release()
+                    if secs > ONLINE_MAX_S:
+                        dest.unlink()
+                        st.error(f"That clip is {secs:.0f} s long; the online demo takes up to {ONLINE_MAX_S} s.")
+                        dest = None
+                st.session_state["video"] = dest
 
-        videos = sorted({v for d in VIDEO_DIRS if d.exists()
-                         for ext in ("mp4", "avi", "mov", "mkv") for v in d.glob(f"*.{ext}")})
+        if ONLINE:   # only this visitor's own upload
+            videos = [st.session_state["video"]] if st.session_state.get("video") else []
+        else:
+            videos = sorted({v for d in VIDEO_DIRS if d.exists()
+                             for ext in ("mp4", "avi", "mov", "mkv") for v in d.glob(f"*.{ext}")})
         if not videos:
             st.info("Upload a video above, or put one in the FYP_Pipeline folder "
                     "(or its `videos` subfolder).")
@@ -796,10 +828,11 @@ with st.sidebar:
             video = st.selectbox("Video", videos, format_func=lambda p: p.name,
                                  index=videos.index(picked) if picked in videos else 0)
             mode  = st.selectbox("Model", list(MODES))
-            show = st.checkbox("Show the processing window", value=True,
-                               help="Watch each frame being analysed, with the detection drawn on it.")
-            st.caption("No calibration: the model's default cutoff is used. For a glasses participant, use "
-                       "**Analyse a participant**, which calibrates to the person.")
+            show = not ONLINE and st.checkbox("Show the processing window", value=True,
+                                              help="Watch each frame being analysed, with the detection drawn on it.")
+            st.caption("No calibration: the model's default cutoff is used." + (
+                       " Calibrating to the person needs the desktop version." if ONLINE else
+                       " For a glasses participant, use **Analyse a participant**, which calibrates to the person."))
             if "geometric" in MODES[mode]:
                 st.caption("Baseline only. Without calibration it mostly checks the iris is near the "
                            "middle of the eye, so it calls most frames eye contact (88% on the test clip).")
@@ -810,6 +843,7 @@ with st.sidebar:
                                           MODES[mode] + ([] if show else ["--no-window"]), status)
                 if saved:
                     st.session_state["session"] = saved
+                    st.session_state.setdefault("mine", set()).add(str(saved))
                     st.rerun()
     elif sessions:
         default = st.session_state.get("session")

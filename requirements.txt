@@ -1,10 +1,9 @@
-# FYP Pipeline: the versions installed on the project laptop (Python 3.13.7, Windows, RTX 4050), read 8 Nov 2026.
+# FYP Pipeline, CPU version: works on any Windows/Linux machine and on Streamlit Community Cloud.
 #   pip install -r requirements.txt
-# torch and torchvision are the CUDA 12.6 builds, hence the extra index. On a machine without an NVIDIA GPU,
-# delete that line and the "+cu126" suffixes to get the CPU builds.
---extra-index-url https://download.pytorch.org/whl/cu126
-torch==2.8.0+cu126
-torchvision==0.23.0+cu126
+# With an NVIDIA GPU use requirements-gpu.txt instead (much faster). On a Mac, delete the "+cpu" suffixes.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+torchvision==0.23.0+cpu
 
 # The active OpenCV build is opencv-contrib-python (cv2 5.0.0). Don't also install opencv-python: both provide cv2.
 opencv-contrib-python==5.0.0.93
@@ -20,6 +19,7 @@ streamlit==1.55.0
 altair==6.0.0
 grad-cam==1.5.5
 nitec==0.0.2
+face_detection @ git+https://github.com/elliottzheng/face-detection@786fbab7095623c348e251f1f0a8b323721c6a84   # RetinaFace, used by NITEC
 imageio-ffmpeg==0.6.0
 
 # Optional: only for 4_inference.py --mode l2cs, whose weights (L2CSNet_gaze360.pkl) were never downloaded.

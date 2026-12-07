@@ -5,6 +5,8 @@
 !/README.md
 !/LICENSE
 !/requirements.txt
+!/requirements-gpu.txt
+!/packages.txt
 !/start_dashboard.bat
 !/*.py
 /_diag_*.py

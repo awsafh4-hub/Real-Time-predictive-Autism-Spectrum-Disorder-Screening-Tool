@@ -29,14 +29,17 @@ Full tables, per person and per method: [`results/final/final_results.md`](resul
 
 ## Install
 
-Python 3.13 on Windows with an NVIDIA GPU was used.
+Python 3.12 or 3.13. Git must be installed (one package, `face_detection`, comes from GitHub).
 
 ```
-pip install -r requirements.txt
+pip install -r requirements.txt        # CPU, works on any machine
+pip install -r requirements-gpu.txt    # or this, with an NVIDIA GPU (CUDA 12.6): much faster
 ```
 
-`requirements.txt` installs the CUDA 12.6 builds of PyTorch. **No NVIDIA GPU (or on Mac/Linux CPU):** delete the
-`--extra-index-url` line and the `+cu126` suffixes first. Install only `opencv-contrib-python`, not `opencv-python` as well.
+On a Mac, delete the `+cpu` suffixes in `requirements.txt` first. The project was built on Windows with an RTX 4050.
+
+The online demo (Streamlit Community Cloud) runs the same dashboard with only the saved sessions and short
+uploaded clips, because the server has no webcam and no screen for the live and calibration windows.
 
 ## Run
 

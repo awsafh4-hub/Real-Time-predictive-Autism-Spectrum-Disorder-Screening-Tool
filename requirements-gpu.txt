@@ -1,0 +1,26 @@
+# FYP Pipeline: the versions installed on the project laptop (Python 3.13.7, Windows, RTX 4050), read 8 Nov 2026.
+#   pip install -r requirements-gpu.txt   (NVIDIA GPU; requirements.txt is the CPU version)
+# torch and torchvision are the CUDA 12.6 builds, hence the extra index.
+--extra-index-url https://download.pytorch.org/whl/cu126
+torch==2.8.0+cu126
+torchvision==0.23.0+cu126
+
+# The active OpenCV build is opencv-contrib-python (cv2 5.0.0). Don't also install opencv-python: both provide cv2.
+opencv-contrib-python==5.0.0.93
+mediapipe==0.10.35
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.16.1
+scikit-learn==1.8.0
+matplotlib==3.10.6
+pillow==12.3.0
+tabulate==0.10.0
+streamlit==1.55.0
+altair==6.0.0
+grad-cam==1.5.5
+nitec==0.0.2
+face_detection @ git+https://github.com/elliottzheng/face-detection@786fbab7095623c348e251f1f0a8b323721c6a84   # RetinaFace, used by NITEC
+imageio-ffmpeg==0.6.0
+
+# Optional: only for 4_inference.py --mode l2cs, whose weights (L2CSNet_gaze360.pkl) were never downloaded.
+# l2cs @ git+https://github.com/edavalosanaya/L2CS-Net.git@4a0f978d5b4c426a7d37022d8c927d6ea031dcb6
