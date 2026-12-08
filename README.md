@@ -51,11 +51,12 @@ The rule was designed on 4 people and then tested on 7 new ones; it picked the b
 The target was κ 0.8; 3 people reached it. Full tables, per person and per method:
 [`results/final/final_results.md`](results/final/final_results.md).
 
-**What the models look at (Grad-CAM).** Red shows the part of the picture each model used for its decision. Top: a
-frame hand-labelled eye contact; bottom: looking away. The NITEC models focus on the eyes; the synthetic-data model
-does not, which is why it fails on real faces.
+**What the models look at (Grad-CAM).** Red shows the part of the picture each model used for its decision. These are
+two frames from participant P10. Top: hand-labelled eye contact. Bottom: looking away. NITEC, fine-tuned NITEC and the
+Columbia classifier get both frames right, and their attention is on the eyes and face. The synthetic-data model
+calls both frames eye contact, and its red spots fall away from the eyes, which is why it fails on real faces.
 
-![Grad-CAM for one participant](docs/gradcam_example.png)
+![Grad-CAM for participant P10](docs/gradcam_example.png)
 
 ## Quick start
 
