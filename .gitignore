@@ -21,10 +21,15 @@
 !/models/columbia_classifier_loose_noblur_eye2.*
 !/models/gaze_model_v3_bnfixed.*
 
-# Results: anonymised numbers only (no pictures of people). P12 is not part of the reported study.
+# Results: anonymised numbers, plus the Grad-CAM pictures of P01-P11 (each participant agreed, 8 Dec 2026).
+# P12 is not part of the reported study.
 !/results/
 /results/*
 !/results/final/
+!/results/gradcam/
+/results/gradcam/*
+!/results/gradcam/P0[1-9]_glasses_gradcam.png
+!/results/gradcam/P1[01]_glasses_gradcam.png
 !/results/geometric_calibrated_metrics.json
 !/results/labels_P[01][0-9]_glasses.csv
 !/results/session_P[01][0-9]_glasses.csv

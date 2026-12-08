@@ -1080,7 +1080,9 @@ if chosen and Path(chosen).exists():
                "We use it to check the model looks at the eyes, not the background.")
     picture = RESULTS / "gradcam" / f"{name}_gradcam.png"
     video_file = matching_video(name)
-    if video_file is None:
+    if video_file is None and picture.exists():
+        st.caption("Made from the participant's video on the project laptop (the videos themselves are not online).")
+    elif video_file is None:
         st.info("Grad-CAM needs the session's video, and none was found "
                 f"(looked for `{name}.mp4` in the FYP_Pipeline and `videos` folders). "
                 "Live webcam sessions save one when **Save the webcam video** is ticked.")
@@ -1096,7 +1098,7 @@ if chosen and Path(chosen).exists():
                 run_gradcam(video_file, int(gc_n), gc_models)
     if picture.exists():
         st.image(str(picture), caption=f"{picture.name}: one row per frame, one column per model. "
-                 "The left column is the frame and, if labelled, your hand label.")
+                 "The left column is the frame and, if labelled, the hand label.")
 
     with st.expander("Raw frame data"):
         mp_csv = summary_json.parent / "calibrated.csv"
