@@ -11,6 +11,7 @@
 !/*.py
 /_diag_*.py
 !/.streamlit/
+!/docs/
 
 # Models: only the ones the code loads by default
 !/models/
